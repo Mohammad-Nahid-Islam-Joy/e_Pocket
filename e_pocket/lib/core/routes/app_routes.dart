@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/onboarding/onboarding_page_one.dart';
 import 'package:e_pocket/pages/onboarding/welcome_page.dart';
 import 'package:e_pocket/pages/splash/splash_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,12 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const WelcomePage(),
+        );
+
+      case OnboardingPageOne.name:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const OnboardingPageOne(),
         );
 
       default:
