@@ -16,4 +16,6 @@ class AppColors {
   static const border = Color(0xFFE5E5E5);
   static const income = Color(0xFF2E9B69);
   static const expense = Color(0xFFD95757);
+
+  static const Color transparent = Colors.transparent;
 }

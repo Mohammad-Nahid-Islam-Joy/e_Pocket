@@ -39,7 +39,7 @@ class AppTheme {
 
         headlineLarge: const TextStyle(
           color: AppColors.ink,
-          fontSize: 28,
+          fontSize: 29,
           fontWeight: FontWeight.w700,
         ),
 
@@ -84,15 +84,39 @@ class AppTheme {
           disabledForegroundColor: AppColors.muted,
 
           padding: EdgeInsets.all(16),
+          shadowColor: AppColors.transparent,
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(28),
           ),
 
-          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: .w600),
 
           minimumSize: const Size(double.infinity, 54),
         ),
+      ),
+
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.ink,
+
+          textStyle: const TextStyle(fontSize: 14, fontWeight: .w600),
+        ),
+      ),
+
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.bg,
+        foregroundColor: AppColors.ink,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: AppColors.transparent,
+
+        titleTextStyle: const TextStyle(
+          color: AppColors.ink,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+
+        iconTheme: const IconThemeData(color: AppColors.ink),
       ),
     );
   }
