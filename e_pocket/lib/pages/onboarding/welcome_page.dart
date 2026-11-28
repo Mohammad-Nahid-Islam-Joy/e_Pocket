@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/onboarding/initial_wallet_setup.dart';
 import 'package:e_pocket/pages/onboarding/onboarding_page_one.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,28 @@ class _WelcomePageState extends State<WelcomePage> {
       },
 
       child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: Row(
+            mainAxisAlignment: .end,
+            children: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    InitialWalletSetup.name,
+                    (route) => route.settings.name == WelcomePage.name,
+                  );
+                },
+                child: Text(
+                  "Skip",
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+
         body: SafeArea(
           child: Center(
             child: Padding(

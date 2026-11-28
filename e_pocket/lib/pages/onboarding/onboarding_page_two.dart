@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/onboarding/onboarding_page_three.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_centen_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_navigation_block.dart';
@@ -35,7 +36,7 @@ class OnboardingPageTwo extends StatelessWidget {
                 OnBoardingNavigationBlock(
                   activeIndex: 1,
                   replaceRoute: false,
-                  nextPage: "test",
+                  nextPage: OnboardingPageThree.name,
                 ),
               ],
             ),
