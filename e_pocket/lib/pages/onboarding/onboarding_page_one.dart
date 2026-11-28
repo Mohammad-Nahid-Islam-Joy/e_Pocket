@@ -22,7 +22,7 @@ class OnboardingPageOne extends StatelessWidget {
               children: [
                 SizedBox(),
 
-                Image.asset('assets/Images/onBoarding01.png'),
+                Image.asset('assets/Images/onBoarding01.png', width: 345),
 
                 OnBoardingCentenBlock(
                   titleText: "Know Where Your\nMoney Goes",
@@ -31,7 +31,7 @@ class OnboardingPageOne extends StatelessWidget {
 
                 OnBoardingNavigationBlock(
                   activeIndex: 0,
-                  replaceRoute: true,
+                  replaceRoute: false,
                   nextPage: OnboardingPageTwo.name,
                 ),
               ],
