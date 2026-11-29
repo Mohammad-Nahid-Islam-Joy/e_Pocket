@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/auth/add_user_page.dart';
 import 'package:e_pocket/pages/onboarding/initial_wallet_setup.dart';
 import 'package:e_pocket/pages/onboarding/onboarding_page_one.dart';
 import 'package:flutter/services.dart';
@@ -32,7 +33,7 @@ class _WelcomePageState extends State<WelcomePage> {
                 onPressed: () {
                   Navigator.pushNamedAndRemoveUntil(
                     context,
-                    InitialWalletSetup.name,
+                    AddUserPage.name,
                     (route) => route.settings.name == WelcomePage.name,
                   );
                 },

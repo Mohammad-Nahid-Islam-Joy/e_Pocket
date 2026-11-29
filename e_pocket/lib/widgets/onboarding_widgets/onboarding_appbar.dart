@@ -1,9 +1,11 @@
-import 'package:e_pocket/pages/onboarding/initial_wallet_setup.dart';
+import 'package:e_pocket/pages/auth/add_user_page.dart';
 import 'package:e_pocket/pages/onboarding/welcome_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnBoardingAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const OnBoardingAppBar({super.key});
+  final bool showSkipButton;
+
+  const OnBoardingAppBar({super.key, this.showSkipButton = true});
 
   @override
   Widget build(BuildContext context) {
@@ -13,16 +15,18 @@ class OnBoardingAppBar extends StatelessWidget implements PreferredSizeWidget {
         mainAxisAlignment: .spaceBetween,
         children: [
           Text("E-Pocket"),
-          TextButton(
-            onPressed: () {
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                InitialWalletSetup.name,
-                (route) => route.settings.name == WelcomePage.name,
-              );
-            },
-            child: Text("Skip", style: Theme.of(context).textTheme.bodySmall),
-          ),
+
+          if (showSkipButton)
+            TextButton(
+              onPressed: () {
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  AddUserPage.name,
+                  (route) => route.settings.name == WelcomePage.name,
+                );
+              },
+              child: Text("Skip", style: Theme.of(context).textTheme.bodySmall),
+            ),
         ],
       ),
     );

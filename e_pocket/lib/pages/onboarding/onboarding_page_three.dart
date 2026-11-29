@@ -10,7 +10,7 @@ class OnboardingPageThree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: OnBoardingAppBar(),
+      appBar: OnBoardingAppBar(showSkipButton: false),
 
       body: SafeArea(
         child: Center(
