@@ -1,5 +1,4 @@
 import 'package:e_pocket/pages/auth/add_user_page.dart';
-import 'package:e_pocket/pages/onboarding/initial_wallet_setup.dart';
 import 'package:e_pocket/pages/onboarding/onboarding_page_one.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
