@@ -1,3 +1,4 @@
+import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
 import 'package:e_pocket/widgets/profile_widgets/profile_avatar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,33 +31,16 @@ class _AddUserPageState extends State<AddUserPage> {
                 children: [
                   ProfileAvatar(avatarSize: 80),
 
-                  Column(
-                    crossAxisAlignment: .start,
-                    children: [
-                      Text(
-                        "data",
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-
-                      SizedBox(height: 7),
-
-                      TextFormField(
-                        controller: _userTEController,
-
-                        decoration: InputDecoration(
-                          hintText: "Text",
-                          hintStyle: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(fontSize: 14),
-                        ),
-
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Email is Required!";
-                          }
-                          return null;
-                        },
-                      ),
-                    ],
+                  AppTextField(
+                    textEditingController: _userTEController,
+                    labelText: "Label TExt",
+                    hintText: "Hint Text",
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Input is Required!";
+                      }
+                      return null;
+                    },
                   ),
 
                   ElevatedButton(
