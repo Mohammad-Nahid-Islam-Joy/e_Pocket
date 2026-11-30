@@ -115,8 +115,6 @@ class AppTheme {
 
         hintStyle: TextStyle(color: AppColors.muted, fontSize: 14),
 
-        labelStyle: TextStyle(color: AppColors.secondary, fontSize: 14),
-
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.border),
@@ -124,17 +122,17 @@ class AppTheme {
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.ink, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.ink, width: 2.5),
         ),
 
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.expense, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.expense, width: 2.5),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.expense, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.expense, width: 2.5),
         ),
 
         errorStyle: TextStyle(color: AppColors.expense, fontSize: 12),
