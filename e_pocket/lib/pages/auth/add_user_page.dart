@@ -1,5 +1,5 @@
-import 'package:e_pocket/core/theme/app_colors.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
+import 'package:e_pocket/widgets/profile_widgets/profile_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddUserPage extends StatefulWidget {
@@ -28,22 +28,7 @@ class _AddUserPageState extends State<AddUserPage> {
               child: Column(
                 mainAxisAlignment: .spaceBetween,
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(0),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.border, width: 2),
-                    ),
-                    child: CircleAvatar(
-                      backgroundColor: AppColors.soft,
-                      radius: 80,
-                      child: Icon(
-                        Icons.person_outline,
-                        size: 80,
-                        color: AppColors.ink,
-                      ),
-                    ),
-                  ),
+                  ProfileAvatar(avatarSize: 80),
 
                   Column(
                     crossAxisAlignment: .start,
