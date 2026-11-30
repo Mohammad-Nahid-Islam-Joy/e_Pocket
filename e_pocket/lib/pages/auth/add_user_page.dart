@@ -49,6 +49,8 @@ class _AddUserPageState extends State<AddUserPage> {
                     },
                     child: Text("data"),
                   ),
+
+                  OutlinedButton(onPressed: () {}, child: Text("data")),
                 ],
               ),
             ),
