@@ -15,20 +15,71 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: OnBoardingAppBar(),
+      appBar: OnBoardingAppBar(showSkipButton: false),
 
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsetsGeometry.fromLTRB(28, 0, 28, 53),
+            padding: const EdgeInsetsGeometry.fromLTRB(28, 0, 28, 40),
             child: Column(
               mainAxisAlignment: .spaceBetween,
               children: [
                 SizedBox(),
 
-                AvatarWidget(
-                  avatarSize: 80,
-                  avatarIcon: Icons.account_balance_wallet_outlined,
+                Column(
+                  children: [
+                    AvatarWidget(
+                      avatarSize: 80,
+                      avatarIcon: Icons.account_balance_wallet_outlined,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text(
+                      "A GOOD PLACE TO START",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall!
+                          .copyWith(fontWeight: .bold),
+                    ),
+                  ],
+                ),
+
+                Column(
+                  children: [
+                    Text(
+                      "Let’s Set Up Your Wallet",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text(
+                      "Give every part of your money a home.\nYou can always add more wallets later.",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall!
+                          .copyWith(fontSize: 15),
+                    ),
+                  ],
+                ),
+
+                Column(
+                  children: [
+                    Image.asset(
+                      'assets/Images/Wallet_Card_sample.png',
+                      width: 345,
+                      height: 112,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text(
+                      "NOTE: ACTUAL WALLET CARD MAY LOOK DIFFERENT",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall!
+                          .copyWith(fontSize: 10),
+                    ),
+                  ],
                 ),
 
                 AuthButtonBlock(
