@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/walet_management/add_wallet_page.dart';
 import 'package:e_pocket/widgets/auth_widget/auth_button_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
@@ -84,7 +85,9 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
 
                 AuthButtonBlock(
                   continueBtnText: Text("Create Your First Wallet"),
-                  onPressedContinue: () {},
+                  onPressedContinue: () {
+                    Navigator.pushReplacementNamed(context, AddWalletPage.name);
+                  },
                   skipBtnText: Text("Skip for Now"),
                   onPressedSkip: () {},
                   tipText: "NOTE: SKIPPING WILL NOOT CREATE A WALLET. YOU CAN ALWAYS ADD A WALLET LATER",
