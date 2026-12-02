@@ -1,10 +1,10 @@
 import 'package:e_pocket/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ProfileAvatar extends StatelessWidget {
+class AvatarWidget extends StatelessWidget {
   final double avatarSize;
   final IconData avatarIcon;
-  const ProfileAvatar({
+  const AvatarWidget({
     super.key,
     required this.avatarSize,
     required this.avatarIcon,

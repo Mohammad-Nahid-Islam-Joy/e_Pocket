@@ -1,6 +1,6 @@
 import 'package:e_pocket/widgets/auth_widget/auth_button_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
-import 'package:e_pocket/widgets/profile_widgets/profile_avatar.dart';
+import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddFirstWalletPage extends StatefulWidget {
@@ -26,7 +26,7 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
               children: [
                 SizedBox(),
 
-                ProfileAvatar(
+                AvatarWidget(
                   avatarSize: 80,
                   avatarIcon: Icons.account_balance_wallet_outlined,
                 ),

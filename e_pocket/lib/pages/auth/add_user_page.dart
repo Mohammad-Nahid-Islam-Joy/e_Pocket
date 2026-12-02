@@ -2,7 +2,7 @@ import 'package:e_pocket/pages/auth/add_first_wallet_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/auth_widget/auth_button_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
-import 'package:e_pocket/widgets/profile_widgets/profile_avatar.dart';
+import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +51,7 @@ class _AddUserPageState extends State<AddUserPage> {
                     children: [
                       const SizedBox(height: 32),
 
-                      ProfileAvatar(
+                      AvatarWidget(
                         avatarSize: 80,
                         avatarIcon: Icons.person_outline,
                       ),
