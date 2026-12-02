@@ -1,5 +1,6 @@
 import 'package:e_pocket/pages/auth/add_first_wallet_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
+import 'package:e_pocket/widgets/auth_widget/auth_button_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
 import 'package:e_pocket/widgets/profile_widgets/profile_avatar.dart';
 import 'package:flutter/services.dart';
@@ -50,7 +51,10 @@ class _AddUserPageState extends State<AddUserPage> {
                     children: [
                       const SizedBox(height: 32),
 
-                      ProfileAvatar(avatarSize: 80),
+                      ProfileAvatar(
+                        avatarSize: 80,
+                        avatarIcon: Icons.person_outline,
+                      ),
 
                       const SizedBox(height: 32),
 
@@ -111,41 +115,24 @@ class _AddUserPageState extends State<AddUserPage> {
 
                       const SizedBox(height: 80),
 
-                      Column(
-                        children: [
-                          ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                Navigator.pushReplacementNamed(
-                                  context,
-                                  AddFirstWalletPage.name,
-                                );
-                              }
-                            },
-                            child: const Text("Continue"),
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          OutlinedButton(
-                            onPressed: () {
-                              Navigator.pushReplacementNamed(
-                                context,
-                                AddFirstWalletPage.name,
-                              );
-                            },
-                            child: const Text("Skip"),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          Text(
-                            "NOTE: SKIPPING WILL PROVIDE YOU WITH A DEFAULT USERNAME AND EMAIL.\nYOU CAN CHANGE YOUR PROFILE INFO LATER.",
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall!
-                                .copyWith(fontSize: 10),
-                          ),
-                        ],
+                      AuthButtonBlock(
+                        continueBtnText: Text("Create Profile"),
+                        onPressedContinue: () {
+                          if (_formKey.currentState!.validate()) {
+                            Navigator.pushReplacementNamed(
+                              context,
+                              AddFirstWalletPage.name,
+                            );
+                          }
+                        },
+                        skipBtnText: Text("Skip for Now"),
+                        onPressedSkip: () {
+                          Navigator.pushReplacementNamed(
+                            context,
+                            AddFirstWalletPage.name,
+                          );
+                        },
+                        tipText: "NOTE: SKIPPING WILL PROVIDE YOU WITH A DEFAULT USERNAME AND EMAIL.\nYOU CAN CHANGE YOUR PROFILE INFO LATER.",
                       ),
                     ],
                   ),

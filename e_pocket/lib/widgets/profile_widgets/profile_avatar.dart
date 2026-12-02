@@ -3,7 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 class ProfileAvatar extends StatelessWidget {
   final double avatarSize;
-  const ProfileAvatar({super.key, required this.avatarSize});
+  final IconData avatarIcon;
+  const ProfileAvatar({
+    super.key,
+    required this.avatarSize,
+    required this.avatarIcon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,11 +21,7 @@ class ProfileAvatar extends StatelessWidget {
       child: CircleAvatar(
         backgroundColor: AppColors.soft,
         radius: avatarSize,
-        child: Icon(
-          Icons.person_outline,
-          size: avatarSize,
-          color: AppColors.ink,
-        ),
+        child: Icon(avatarIcon, size: avatarSize, color: AppColors.ink),
       ),
     );
   }
