@@ -119,7 +119,7 @@ class _AddUserPageState extends State<AddUserPage> {
                         continueBtnText: Text("Create Profile"),
                         onPressedContinue: () {
                           if (_formKey.currentState!.validate()) {
-                            Navigator.pushReplacementNamed(
+                            Navigator.pushNamed(
                               context,
                               AddFirstWalletPage.name,
                             );
@@ -127,10 +127,7 @@ class _AddUserPageState extends State<AddUserPage> {
                         },
                         skipBtnText: Text("Skip for Now"),
                         onPressedSkip: () {
-                          Navigator.pushReplacementNamed(
-                            context,
-                            AddFirstWalletPage.name,
-                          );
+                          Navigator.pushNamed(context, AddFirstWalletPage.name);
                         },
                         tipText: "NOTE: SKIPPING WILL PROVIDE YOU WITH A DEFAULT USERNAME AND EMAIL.\nYOU CAN CHANGE YOUR PROFILE INFO LATER.",
                       ),
