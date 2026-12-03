@@ -42,11 +42,9 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
                       style: Theme.of(context).textTheme.bodySmall!
                           .copyWith(fontWeight: .bold),
                     ),
-                  ],
-                ),
 
-                Column(
-                  children: [
+                    const SizedBox(height: 48),
+
                     Text(
                       "Let’s Set Up Your Wallet",
                       textAlign: TextAlign.center,
@@ -64,32 +62,15 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
                   ],
                 ),
 
-                Column(
-                  children: [
-                    Image.asset(
-                      'assets/Images/Wallet_Card_sample.png',
-                      width: 345,
-                      height: 112,
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    Text(
-                      "NOTE: ACTUAL WALLET CARD MAY LOOK DIFFERENT",
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall!
-                          .copyWith(fontSize: 10),
-                    ),
-                  ],
-                ),
-
                 AuthButtonBlock(
                   continueBtnText: Text("Create Your First Wallet"),
                   onPressedContinue: () {
                     Navigator.pushReplacementNamed(context, AddWalletPage.name);
                   },
                   skipBtnText: Text("Skip for Now"),
-                  onPressedSkip: () {},
+                  onPressedSkip: () {
+                    Navigator.pushReplacementNamed(context, AddWalletPage.name);
+                  },
                   tipText: "NOTE: SKIPPING WILL NOOT CREATE A WALLET. YOU CAN ALWAYS ADD A WALLET LATER",
                 ),
               ],
