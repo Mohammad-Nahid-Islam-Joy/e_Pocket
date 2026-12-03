@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTextField extends StatelessWidget {
@@ -5,6 +6,9 @@ class AppTextField extends StatelessWidget {
   final String hintText;
   final TextEditingController textEditingController;
   final String? Function(String?)? validator;
+  final TextInputType keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
+  final String? prefixText;
 
   const AppTextField({
     super.key,
@@ -12,6 +16,9 @@ class AppTextField extends StatelessWidget {
     required this.labelText,
     required this.hintText,
     this.validator,
+    this.keyboardType = TextInputType.text,
+    this.inputFormatters,
+    this.prefixText,
   });
 
   @override
@@ -29,8 +36,11 @@ class AppTextField extends StatelessWidget {
 
         TextFormField(
           controller: textEditingController,
+          keyboardType: keyboardType,
+          inputFormatters: inputFormatters,
 
           decoration: InputDecoration(
+            prefixText: prefixText,
             hintText: hintText,
             hintStyle: Theme.of(context).textTheme.labelSmall
                 ?.copyWith(fontSize: 14),

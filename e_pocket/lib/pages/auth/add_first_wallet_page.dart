@@ -66,7 +66,7 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
                 AuthButtonBlock(
                   continueBtnText: Text("Create Your First Wallet"),
                   onPressedContinue: () {
-                    Navigator.pushReplacementNamed(context, AddWalletPage.name);
+                    Navigator.pushNamed(context, AddWalletPage.name);
                   },
                   skipBtnText: Text("Skip for Now"),
                   onPressedSkip: () {
