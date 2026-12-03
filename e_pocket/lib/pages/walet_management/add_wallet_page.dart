@@ -1,5 +1,8 @@
+import 'package:e_pocket/core/theme/app_colors.dart';
+import 'package:e_pocket/pages/auth/add_user_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
+import 'package:e_pocket/widgets/profile_widgets/toggle_iable_icon_button.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +15,8 @@ class AddWalletPage extends StatefulWidget {
 }
 
 class _AddWalletPageState extends State<AddWalletPage> {
+  IconData selectedWalletIcon = Icons.account_balance_wallet_outlined;
+
   final _formKey = GlobalKey<FormState>();
   final _walletNameTEController = TextEditingController();
   final _initialFundsTEController = TextEditingController(text: "0.00");
@@ -22,75 +27,160 @@ class _AddWalletPageState extends State<AddWalletPage> {
       appBar: AppBar(title: Text("Create Wallet")),
 
       body: SafeArea(
-        child: Form(
-          key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 24, 28, 40),
+          child: Form(
+            key: _formKey,
 
-          child: Column(
-            children: [
-              AvatarWidget(avatarSize: 80, avatarIcon: Icons.abc_outlined),
+            child: Column(
+              children: [
+                AvatarWidget(avatarSize: 80, avatarIcon: selectedWalletIcon),
 
-              Text(
-                "Give your money a home!",
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
-
-              Text(
-                "Add only the funds this wallet holds.",
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall!
-                    .copyWith(fontSize: 15),
-              ),
-
-              SizedBox(
-                height: 105,
-                child: AppTextField(
-                  textEditingController: _walletNameTEController,
-                  labelText: "Wallet name",
-                  hintText: "e.g. Emergency Fund",
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Wallet name is Required!";
-                    }
-                    return null;
-                  },
+                Text(
+                  "Give your money a home!",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineLarge,
                 ),
-              ),
 
-              SizedBox(
-                height: 105,
-                child: AppTextField(
-                  textEditingController: _initialFundsTEController,
+                Text(
+                  "Add only the funds this wallet holds.",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(fontSize: 15),
+                ),
 
-                  labelText: "Initial balance",
-                  hintText: "500.00",
+                SizedBox(
+                  height: 105,
+                  child: AppTextField(
+                    textEditingController: _walletNameTEController,
+                    labelText: "Wallet name",
+                    hintText: "e.g. Emergency Fund",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Wallet name is Required!";
+                      }
+                      return null;
+                    },
+                  ),
+                ),
 
-                  prefixText: "Tk. ",
+                SizedBox(
+                  height: 105,
+                  child: AppTextField(
+                    textEditingController: _initialFundsTEController,
 
-                  keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    labelText: "Initial balance",
+                    hintText: "500.00",
 
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(
-                      RegExp(r'^\d*\.?\d{0,2}$'),
+                    prefixText: "Tk. ",
+
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'^\d*\.?\d{0,2}$'),
+                      ),
+                    ],
+
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Initial balance is Required!";
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+
+                Align(
+                  alignment: .centerLeft,
+                  child: Text(
+                    "This is separate money, not a transfer.",
+                    style: Theme.of(context).textTheme.bodySmall!
+                        .copyWith(fontSize: 12),
+                  ),
+                ),
+
+                Align(
+                  alignment: .centerLeft,
+                  child: Text(
+                    "Wallet icon",
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(fontWeight: .bold),
+                  ),
+                ),
+
+                Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    ToggleIableIconButton(
+                      isWalletIconSelected:
+                          selectedWalletIcon ==
+                          Icons.account_balance_wallet_outlined,
+                      toggleAction: () {
+                        setState(() {
+                          selectedWalletIcon =
+                              Icons.account_balance_wallet_outlined;
+                        });
+                      },
+                      icon: Icons.account_balance_wallet_outlined,
+                    ),
+
+                    ToggleIableIconButton(
+                      isWalletIconSelected:
+                          selectedWalletIcon == Icons.savings_outlined,
+                      toggleAction: () {
+                        setState(() {
+                          selectedWalletIcon = Icons.savings_outlined;
+                        });
+                      },
+                      icon: Icons.savings_outlined,
+                    ),
+
+                    ToggleIableIconButton(
+                      isWalletIconSelected:
+                          selectedWalletIcon == Icons.wallet_outlined,
+                      toggleAction: () {
+                        setState(() {
+                          selectedWalletIcon = Icons.wallet_outlined;
+                        });
+                      },
+                      icon: Icons.wallet_outlined,
+                    ),
+
+                    ToggleIableIconButton(
+                      isWalletIconSelected:
+                          selectedWalletIcon == Icons.account_balance_outlined,
+                      toggleAction: () {
+                        setState(() {
+                          selectedWalletIcon = Icons.account_balance_outlined;
+                        });
+                      },
+                      icon: Icons.account_balance_outlined,
+                    ),
+
+                    ToggleIableIconButton(
+                      isWalletIconSelected:
+                          selectedWalletIcon == Icons.gpp_good_outlined,
+                      toggleAction: () {
+                        setState(() {
+                          selectedWalletIcon = Icons.gpp_good_outlined;
+                        });
+                      },
+                      icon: Icons.gpp_good_outlined,
                     ),
                   ],
-
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Initial balance is Required!";
-                    }
-                    return null;
-                  },
                 ),
-              ),
 
-              ElevatedButton(
-                onPressed: () {
-                  _formKey.currentState!.validate();
-                },
-                child: Text("Save Wallet"),
-              ),
-            ],
+                ElevatedButton(
+                  onPressed: () {
+                    _formKey.currentState!.validate();
+                  },
+                  child: Text("Save Wallet"),
+                ),
+              ],
+            ),
           ),
         ),
       ),
