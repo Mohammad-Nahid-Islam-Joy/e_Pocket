@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/dashboard/home_page.dart';
 import 'package:e_pocket/pages/walet_management/add_wallet_page.dart';
 import 'package:e_pocket/widgets/auth_widget/auth_button_block.dart';
 import 'package:e_pocket/widgets/onboarding_widgets/onboarding_appbar.dart';
@@ -69,7 +70,7 @@ class _AddFirstWalletPageState extends State<AddFirstWalletPage> {
                   },
                   skipBtnText: Text("Skip for Now"),
                   onPressedSkip: () {
-                    Navigator.pushReplacementNamed(context, AddWalletPage.name);
+                    Navigator.pushReplacementNamed(context, HomePage.name);
                   },
                   tipText: "NOTE: SKIPPING WILL NOOT CREATE A WALLET. YOU CAN ALWAYS ADD A WALLET LATER",
                 ),
