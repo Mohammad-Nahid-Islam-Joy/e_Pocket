@@ -1,12 +1,12 @@
 import 'package:e_pocket/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ToggleIableIconButton extends StatelessWidget {
+class ToggleableIconButton extends StatelessWidget {
   final bool isWalletIconSelected;
   final VoidCallback toggleAction;
   final IconData icon;
 
-  const ToggleIableIconButton({
+  const ToggleableIconButton({
     super.key,
     required this.isWalletIconSelected,
     required this.toggleAction,

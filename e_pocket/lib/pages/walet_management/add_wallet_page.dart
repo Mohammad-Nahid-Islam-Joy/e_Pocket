@@ -1,7 +1,7 @@
-import 'package:e_pocket/pages/dashboard/home_page.dart';
+import 'package:e_pocket/pages/dashboard/dashboard_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
-import 'package:e_pocket/widgets/profile_widgets/toggle_iable_icon_button.dart';
+import 'package:e_pocket/widgets/profile_widgets/toggleable_icon_button.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -125,7 +125,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                   Row(
                     mainAxisAlignment: .spaceBetween,
                     children: [
-                      ToggleIableIconButton(
+                      ToggleableIconButton(
                         isWalletIconSelected:
                             selectedWalletIcon ==
                             Icons.account_balance_wallet_outlined,
@@ -138,7 +138,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                         icon: Icons.account_balance_wallet_outlined,
                       ),
 
-                      ToggleIableIconButton(
+                      ToggleableIconButton(
                         isWalletIconSelected:
                             selectedWalletIcon == Icons.savings_outlined,
                         toggleAction: () {
@@ -149,7 +149,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                         icon: Icons.savings_outlined,
                       ),
 
-                      ToggleIableIconButton(
+                      ToggleableIconButton(
                         isWalletIconSelected:
                             selectedWalletIcon == Icons.wallet_outlined,
                         toggleAction: () {
@@ -160,7 +160,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                         icon: Icons.wallet_outlined,
                       ),
 
-                      ToggleIableIconButton(
+                      ToggleableIconButton(
                         isWalletIconSelected:
                             selectedWalletIcon ==
                             Icons.account_balance_outlined,
@@ -172,7 +172,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                         icon: Icons.account_balance_outlined,
                       ),
 
-                      ToggleIableIconButton(
+                      ToggleableIconButton(
                         isWalletIconSelected:
                             selectedWalletIcon == Icons.gpp_good_outlined,
                         toggleAction: () {
@@ -207,7 +207,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.pushNamed(context, HomePage.name);
+                        Navigator.pushNamed(context, DashboardPage.name);
                       }
                     },
                     child: Text("Save Wallet"),

@@ -1,9 +1,9 @@
 import 'package:e_pocket/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomePage extends StatelessWidget {
-  static const name = "/home-page";
-  const HomePage({super.key});
+class DashboardPage extends StatelessWidget {
+  static const name = "/dashboard-page";
+  const DashboardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
