@@ -1,3 +1,4 @@
+import 'package:e_pocket/pages/dashboard/home_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
 import 'package:e_pocket/widgets/profile_widgets/toggle_iable_icon_button.dart';
@@ -205,7 +206,9 @@ class _AddWalletPageState extends State<AddWalletPage> {
 
                   ElevatedButton(
                     onPressed: () {
-                      _formKey.currentState!.validate();
+                      if (_formKey.currentState!.validate()) {
+                        Navigator.pushNamed(context, HomePage.name);
+                      }
                     },
                     child: Text("Save Wallet"),
                   ),
