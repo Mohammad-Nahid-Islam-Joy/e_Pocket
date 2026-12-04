@@ -18,6 +18,7 @@ class _AddWalletPageState extends State<AddWalletPage> {
   final _formKey = GlobalKey<FormState>();
   final _walletNameTEController = TextEditingController();
   final _initialFundsTEController = TextEditingController(text: "0.00");
+  final _descriptionTEController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +33,9 @@ class _AddWalletPageState extends State<AddWalletPage> {
 
             child: Column(
               children: [
-                AvatarWidget(avatarSize: 80, avatarIcon: selectedWalletIcon),
+                AvatarWidget(avatarSize: 60, avatarIcon: selectedWalletIcon),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
 
                 Text(
                   "Give your money a home!",
@@ -50,6 +51,8 @@ class _AddWalletPageState extends State<AddWalletPage> {
                   style: Theme.of(context).textTheme.bodySmall!
                       .copyWith(fontSize: 15),
                 ),
+
+                const SizedBox(height: 25),
 
                 SizedBox(
                   height: 105,
@@ -104,6 +107,8 @@ class _AddWalletPageState extends State<AddWalletPage> {
                   ),
                 ),
 
+                const SizedBox(height: 25),
+
                 Align(
                   alignment: .centerLeft,
                   child: Text(
@@ -112,6 +117,8 @@ class _AddWalletPageState extends State<AddWalletPage> {
                         ?.copyWith(fontWeight: .bold),
                   ),
                 ),
+
+                const SizedBox(height: 12),
 
                 Row(
                   mainAxisAlignment: .spaceBetween,
@@ -175,10 +182,12 @@ class _AddWalletPageState extends State<AddWalletPage> {
                   ],
                 ),
 
+                const SizedBox(height: 25),
+
                 SizedBox(
                   height: 105,
                   child: AppTextField(
-                    textEditingController: _walletNameTEController,
+                    textEditingController: _descriptionTEController,
                     labelText: "Description (optional)",
                     hintText: "Add Wallet Description (optional)",
                     validator: (value) {
@@ -189,6 +198,8 @@ class _AddWalletPageState extends State<AddWalletPage> {
                     },
                   ),
                 ),
+
+                const SizedBox(height: 9),
 
                 ElevatedButton(
                   onPressed: () {
