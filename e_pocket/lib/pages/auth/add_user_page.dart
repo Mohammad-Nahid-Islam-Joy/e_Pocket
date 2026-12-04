@@ -49,7 +49,7 @@ class _AddUserPageState extends State<AddUserPage> {
 
                   child: Column(
                     children: [
-                      const SizedBox(height: 32),
+                      //const SizedBox(height: 32),
 
                       AvatarWidget(
                         avatarSize: 80,
@@ -105,7 +105,7 @@ class _AddUserPageState extends State<AddUserPage> {
                         ),
                       ),
 
-                      const SizedBox(height: 80),
+                      const SizedBox(height: 112),
 
                       AuthButtonBlock(
                         continueBtnText: Text("Create Profile"),
