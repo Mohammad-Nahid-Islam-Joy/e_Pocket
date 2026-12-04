@@ -1,10 +1,15 @@
 import 'package:e_pocket/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   static const name = "/dashboard-page";
   const DashboardPage({super.key});
 
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,7 +25,7 @@ class DashboardPage extends StatelessWidget {
                 Scaffold.of(context).openDrawer();
               },
 
-              icon: const Icon(Icons.menu_rounded, size: 24),
+              icon: const Icon(Icons.menu_rounded, size: 30),
 
               color: AppColors.ink,
               style: IconButton.styleFrom(
@@ -94,6 +99,16 @@ class DashboardPage extends StatelessWidget {
       drawer: Drawer(),
 
       body: Center(child: Text("home_page")),
+
+      bottomNavigationBar: BottomNavigationBar(
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+        ],
+      ),
     );
   }
 }
