@@ -58,59 +58,51 @@ class _AddUserPageState extends State<AddUserPage> {
 
                       const SizedBox(height: 32),
 
-                      Column(
-                        children: [
-                          Text(
-                            "Let's Get to Know You!",
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineLarge,
-                          ),
+                      Text(
+                        "Let's Get to Know You!",
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineLarge,
+                      ),
 
-                          const SizedBox(height: 12),
+                      const SizedBox(height: 12),
 
-                          Text(
-                            "Set up your profile to personalize your expense\ntracking experience.",
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall!
-                                .copyWith(fontSize: 15),
-                          ),
-                        ],
+                      Text(
+                        "Set up your profile to personalize your expense\ntracking experience.",
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall!
+                            .copyWith(fontSize: 15),
                       ),
 
                       const SizedBox(height: 36),
 
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 105,
-                            child: AppTextField(
-                              textEditingController: _usernameTEController,
-                              labelText: "Username",
-                              hintText: "e.g. Alex Morgan",
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return "Username is Required!";
-                                }
-                                return null;
-                              },
-                            ),
-                          ),
+                      SizedBox(
+                        height: 105,
+                        child: AppTextField(
+                          textEditingController: _usernameTEController,
+                          labelText: "Username",
+                          hintText: "e.g. Alex Morgan",
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return "Username is Required!";
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
 
-                          SizedBox(
-                            height: 105,
-                            child: AppTextField(
-                              textEditingController: _emailTEController,
-                              labelText: "Email",
-                              hintText: "e.g. alex.morgan@gmail.com",
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return "Email is Required!";
-                                }
-                                return null;
-                              },
-                            ),
-                          ),
-                        ],
+                      SizedBox(
+                        height: 105,
+                        child: AppTextField(
+                          textEditingController: _emailTEController,
+                          labelText: "Email",
+                          hintText: "e.g. alex.morgan@gmail.com",
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return "Email is Required!";
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
                       const SizedBox(height: 80),

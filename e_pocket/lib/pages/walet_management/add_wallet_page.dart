@@ -1,5 +1,3 @@
-import 'package:e_pocket/core/theme/app_colors.dart';
-import 'package:e_pocket/pages/auth/add_user_page.dart';
 import 'package:e_pocket/widgets/auth_widget/app_text_field.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
 import 'package:e_pocket/widgets/profile_widgets/toggle_iable_icon_button.dart';
@@ -36,11 +34,15 @@ class _AddWalletPageState extends State<AddWalletPage> {
               children: [
                 AvatarWidget(avatarSize: 80, avatarIcon: selectedWalletIcon),
 
+                const SizedBox(height: 32),
+
                 Text(
                   "Give your money a home!",
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
+
+                const SizedBox(height: 12),
 
                 Text(
                   "Add only the funds this wallet holds.",
@@ -171,6 +173,21 @@ class _AddWalletPageState extends State<AddWalletPage> {
                       icon: Icons.gpp_good_outlined,
                     ),
                   ],
+                ),
+
+                SizedBox(
+                  height: 105,
+                  child: AppTextField(
+                    textEditingController: _walletNameTEController,
+                    labelText: "Description (optional)",
+                    hintText: "Add Wallet Description (optional)",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Wallet name is Required!";
+                      }
+                      return null;
+                    },
+                  ),
                 ),
 
                 ElevatedButton(
