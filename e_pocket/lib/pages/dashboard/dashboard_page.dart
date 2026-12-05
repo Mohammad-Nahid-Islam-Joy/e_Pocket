@@ -4,6 +4,7 @@ import 'package:e_pocket/pages/dashboard/profile_page.dart';
 import 'package:e_pocket/pages/dashboard/transaction_page.dart';
 import 'package:e_pocket/pages/dashboard/wallet_page.dart';
 import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
+import 'package:e_pocket/widgets/profile_widgets/dashboard_app_bar_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -82,36 +83,16 @@ class _DashboardPageState extends State<DashboardPage> {
 
             const Spacer(),
 
-            IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.notifications_outlined, size: 30),
-
-              color: AppColors.ink,
-              style: IconButton.styleFrom(
-                backgroundColor: AppColors.white,
-                fixedSize: const Size(48, 48),
-
-                shape: const CircleBorder(
-                  side: BorderSide(color: AppColors.border, width: 1),
-                ),
-              ),
+            DashboardAppBarButton(
+              btnIcon: Icons.notifications_outlined,
+              btnAction: () {},
             ),
 
             const SizedBox(width: 7),
 
-            IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.person_outlined, size: 30),
-
-              color: AppColors.ink,
-              style: IconButton.styleFrom(
-                backgroundColor: AppColors.white,
-                fixedSize: const Size(48, 48),
-
-                shape: const CircleBorder(
-                  side: BorderSide(color: AppColors.border, width: 1),
-                ),
-              ),
+            DashboardAppBarButton(
+              btnIcon: Icons.person_outlined,
+              btnAction: () {},
             ),
           ],
         ),
