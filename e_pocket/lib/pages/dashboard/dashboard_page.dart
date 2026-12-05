@@ -1,4 +1,5 @@
 import 'package:e_pocket/core/theme/app_colors.dart';
+import 'package:e_pocket/pages/dashboard/about_page.dart';
 import 'package:e_pocket/pages/dashboard/home_page.dart';
 import 'package:e_pocket/pages/dashboard/profile_page.dart';
 import 'package:e_pocket/pages/dashboard/transaction_page.dart';
@@ -146,15 +147,24 @@ class _DashboardPageState extends State<DashboardPage> {
               title: 'Profile & Settings',
             ),
 
-            const SizedBox(height: 7),
+            const Spacer(),
 
             DashboardDrawerTile(
               currentIndex: _currentIndex,
-              onTileTap: () => goToPage(3),
+              onTileTap: () => Navigator.pushNamed(context, AboutPage.name),
               tileIndex: 4,
               icon: Icons.info_outline,
               title: 'About',
             ),
+
+            const SizedBox(height: 20),
+
+            Text(
+              "E-Pocket ∙ Take control of your money",
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+
+            const SizedBox(height: 50),
           ],
         ),
       ),

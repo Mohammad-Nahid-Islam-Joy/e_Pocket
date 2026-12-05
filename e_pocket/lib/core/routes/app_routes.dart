@@ -1,5 +1,6 @@
 import 'package:e_pocket/pages/auth/add_first_wallet_page.dart';
 import 'package:e_pocket/pages/auth/add_user_page.dart';
+import 'package:e_pocket/pages/dashboard/about_page.dart';
 import 'package:e_pocket/pages/dashboard/dashboard_page.dart';
 import 'package:e_pocket/pages/onboarding/initial_wallet_setup.dart';
 import 'package:e_pocket/pages/onboarding/onboarding_page_one.dart';
@@ -78,6 +79,12 @@ class AppRoutes {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const DashboardPage(),
+        );
+
+      case AboutPage.name:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const AboutPage(),
         );
 
       default:
