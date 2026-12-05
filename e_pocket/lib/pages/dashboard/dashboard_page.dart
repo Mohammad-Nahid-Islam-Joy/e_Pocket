@@ -120,19 +120,40 @@ class _DashboardPageState extends State<DashboardPage> {
 
             DashboardDrawerTile(
               currentIndex: _currentIndex,
-              onTileTap: () => goToPage(0),
-              tileIndex: 0,
-              icon: Icons.home_outlined,
-              title: 'Home',
+              onTileTap: () => goToPage(1),
+              tileIndex: 1,
+              icon: Icons.swap_vert,
+              title: 'Transactions',
             ),
 
-            ListTile(
-              leading: const Icon(Icons.swap_vert, size: 30),
-              title: const Text("Transactions"),
+            const SizedBox(height: 7),
 
-              onTap: () {
-                goToPage(1);
-              },
+            DashboardDrawerTile(
+              currentIndex: _currentIndex,
+              onTileTap: () => goToPage(2),
+              tileIndex: 2,
+              icon: Icons.account_balance_wallet_outlined,
+              title: 'Wallets',
+            ),
+
+            const SizedBox(height: 7),
+
+            DashboardDrawerTile(
+              currentIndex: _currentIndex,
+              onTileTap: () => goToPage(3),
+              tileIndex: 3,
+              icon: Icons.person_outline,
+              title: 'Profile & Settings',
+            ),
+
+            const SizedBox(height: 7),
+
+            DashboardDrawerTile(
+              currentIndex: _currentIndex,
+              onTileTap: () => goToPage(3),
+              tileIndex: 4,
+              icon: Icons.info_outline,
+              title: 'About',
             ),
           ],
         ),

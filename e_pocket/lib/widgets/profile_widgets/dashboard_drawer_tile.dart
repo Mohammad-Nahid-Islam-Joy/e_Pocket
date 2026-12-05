@@ -50,9 +50,9 @@ class DashboardDrawerTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(40),
           ),
 
-          minTileHeight: 68,
+          minTileHeight: 52,
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-          horizontalTitleGap: 20,
+          horizontalTitleGap: 18,
 
           onTap: onTileTap,
         ),
