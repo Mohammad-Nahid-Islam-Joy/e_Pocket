@@ -155,10 +155,20 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
 
             ListTile(
-              leading: const Icon(Icons.home_outlined),
-              title: const Text("data"),
+              leading: const Icon(Icons.home_outlined, size: 30),
+              title: const Text("Home"),
+
               onTap: () {
                 goToPage(0);
+              },
+            ),
+
+            ListTile(
+              leading: const Icon(Icons.swap_vert, size: 30),
+              title: const Text("Transactions"),
+
+              onTap: () {
+                goToPage(1);
               },
             ),
           ],
