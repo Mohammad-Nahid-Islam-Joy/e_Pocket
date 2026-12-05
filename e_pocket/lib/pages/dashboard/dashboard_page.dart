@@ -3,8 +3,8 @@ import 'package:e_pocket/pages/dashboard/home_page.dart';
 import 'package:e_pocket/pages/dashboard/profile_page.dart';
 import 'package:e_pocket/pages/dashboard/transaction_page.dart';
 import 'package:e_pocket/pages/dashboard/wallet_page.dart';
-import 'package:e_pocket/widgets/profile_widgets/avatar_widget.dart';
 import 'package:e_pocket/widgets/profile_widgets/dashboard_app_bar_button.dart';
+import 'package:e_pocket/widgets/profile_widgets/dashboard_drawer_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -101,38 +101,9 @@ class _DashboardPageState extends State<DashboardPage> {
       drawer: Drawer(
         child: Column(
           children: [
-            DrawerHeader(
-              child: SizedBox(
-                width: double.infinity,
-                height: double.infinity,
-
-                child: Column(
-                  crossAxisAlignment: .start,
-
-                  children: [
-                    AvatarWidget(
-                      avatarSize: 32,
-                      avatarIcon: Icons.person_outline,
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    Text(
-                      "User Name",
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(fontSize: 22),
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    Text(
-                      "placeholder@email.com",
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(fontSize: 13),
-                    ),
-                  ],
-                ),
-              ),
+            DashboardDrawerHeader(
+              userName: "User Name",
+              userEmail: "placeholder@email.com",
             ),
 
             ListTile(
