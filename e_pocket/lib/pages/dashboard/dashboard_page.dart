@@ -5,6 +5,7 @@ import 'package:e_pocket/pages/dashboard/transaction_page.dart';
 import 'package:e_pocket/pages/dashboard/wallet_page.dart';
 import 'package:e_pocket/widgets/profile_widgets/dashboard_app_bar_button.dart';
 import 'package:e_pocket/widgets/profile_widgets/dashboard_drawer_header.dart';
+import 'package:e_pocket/widgets/profile_widgets/dashboard_drawer_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -17,6 +18,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _currentIndex = 0;
+
   final List<Widget> screens = const [
     HomePage(),
     TransactionPage(),
@@ -106,13 +108,22 @@ class _DashboardPageState extends State<DashboardPage> {
               userEmail: "placeholder@email.com",
             ),
 
-            ListTile(
-              leading: const Icon(Icons.home_outlined, size: 30),
-              title: const Text("Home"),
+            DashboardDrawerTile(
+              currentIndex: _currentIndex,
+              onTileTap: () => goToPage(0),
+              tileIndex: 0,
+              icon: Icons.home_outlined,
+              title: 'Home',
+            ),
 
-              onTap: () {
-                goToPage(0);
-              },
+            const SizedBox(height: 7),
+
+            DashboardDrawerTile(
+              currentIndex: _currentIndex,
+              onTileTap: () => goToPage(0),
+              tileIndex: 0,
+              icon: Icons.home_outlined,
+              title: 'Home',
             ),
 
             ListTile(
