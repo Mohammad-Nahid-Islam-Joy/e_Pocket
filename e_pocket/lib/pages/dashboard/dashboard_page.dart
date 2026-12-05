@@ -23,6 +23,14 @@ class _DashboardPageState extends State<DashboardPage> {
     ProfilePage(),
   ];
 
+  void goToPage(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -144,6 +152,14 @@ class _DashboardPageState extends State<DashboardPage> {
                   ],
                 ),
               ),
+            ),
+
+            ListTile(
+              leading: const Icon(Icons.home_outlined),
+              title: const Text("data"),
+              onTap: () {
+                goToPage(0);
+              },
             ),
           ],
         ),
